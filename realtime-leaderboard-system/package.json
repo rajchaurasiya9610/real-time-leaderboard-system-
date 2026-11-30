@@ -1,0 +1,21 @@
+{
+  "name": "realtime-leaderboard-system",
+  "version": "1.0.0",
+  "description": "A real-time leaderboard backend (roadmap.sh project) with auth, scoring across multiple games, live rankings, and scheduled top-player reports.",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "test": "npm run build && bash test/smoke-test.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0"
+  },
+  "license": "MIT"
+}

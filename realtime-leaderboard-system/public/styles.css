@@ -1,0 +1,358 @@
+:root {
+  --ink: #15192b;
+  --panel: #1e2340;
+  --panel-2: #262c4d;
+  --line: #343b63;
+  --gold: #f2b134;
+  --gold-ink: #3a2c06;
+  --teal: #2fbfa4;
+  --coral: #ef6461;
+  --silver: #b9c0d4;
+  --bronze: #c98a4b;
+  --text: #e8eaf2;
+  --text-dim: #9ca3c0;
+  --text-faint: #6b7299;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.4em;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.1rem; color: var(--text-dim); margin-top: 1.6em; }
+
+p { margin: 0 0 1em; max-width: 60ch; }
+
+button {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+a { color: var(--teal); }
+
+::selection { background: var(--gold); color: var(--gold-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- layout shell ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.brand-mark { color: var(--gold); }
+
+.auth-status { display: flex; align-items: center; gap: 0.75rem; color: var(--text-dim); font-size: 0.9rem; }
+.auth-status .who strong { color: var(--text); }
+
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  padding: 0.85rem 0.1rem;
+  font-size: 0.95rem;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tab:hover { color: var(--text-dim); }
+.tab.is-active { color: var(--text); border-bottom-color: var(--gold); }
+
+main { max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+.controls { display: flex; gap: 0.6rem; }
+
+.hint { color: var(--text-faint); font-size: 0.85rem; font-weight: 400; }
+
+select, input {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+button.primary, #genReport, .auth-form button[type="submit"], .game-card button {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+}
+
+button.primary:hover, #genReport:hover, .auth-form button[type="submit"]:hover, .game-card button:hover {
+  filter: brightness(1.08);
+}
+
+.ghost-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+.ghost-btn:hover { border-color: var(--text-faint); color: var(--text); }
+
+/* ---------- auth ---------- */
+
+.auth-panel { display: flex; justify-content: center; padding-top: 3rem; }
+
+.auth-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.auth-switch { display: flex; margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.auth-switch-btn { flex: 1; background: none; border: none; color: var(--text-faint); padding: 0.55rem 0; font-size: 0.9rem; }
+.auth-switch-btn.is-active { background: var(--panel-2); color: var(--text); }
+
+.auth-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.auth-form label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: var(--text-dim); }
+.auth-form input { width: 100%; }
+.form-note { min-height: 1.2em; color: var(--coral); font-size: 0.85rem; margin: 0; }
+.auth-hint { color: var(--text-faint); font-size: 0.8rem; margin: 1rem 0 0; max-width: none; }
+
+/* ---------- play tab / game grid ---------- */
+
+.lede { color: var(--text-dim); }
+
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+
+.game-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent, var(--gold));
+  border-radius: 8px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.game-card h3 { margin: 0; font-size: 1.05rem; }
+.game-card p { margin: 0; color: var(--text-dim); font-size: 0.88rem; }
+.game-card .best { font-family: var(--font-mono); color: var(--text-faint); font-size: 0.8rem; }
+.game-card button { margin-top: 0.5rem; align-self: flex-start; }
+
+/* ---------- leaderboard / ledger ---------- */
+
+.live-pill { display: inline-block; color: var(--teal); font-size: 0.8rem; margin: 0.5rem 0 1rem; }
+
+.ledger {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.4s ease;
+}
+.ledger-row:last-child { border-bottom: none; }
+.ledger-row.flash { background-color: rgba(242, 177, 52, 0.12); }
+
+.ledger-rank { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-faint); font-size: 1rem; }
+.ledger-row[data-rank="1"] .ledger-rank { color: var(--gold); }
+.ledger-row[data-rank="2"] .ledger-rank { color: var(--silver); }
+.ledger-row[data-rank="3"] .ledger-rank { color: var(--bronze); }
+
+.ledger-name { font-weight: 500; }
+.ledger-name .you-tag { color: var(--teal); font-size: 0.75rem; font-weight: 400; margin-left: 0.4rem; }
+
+.ledger-score { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ledger-score .points { color: var(--text); }
+.ledger-score .raw { display: block; color: var(--text-faint); font-size: 0.78rem; }
+
+.ledger-empty { padding: 1.5rem 1rem; color: var(--text-faint); text-align: center; }
+
+/* ---------- stats ---------- */
+
+.rank-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.85rem; margin: 1rem 0; }
+
+.rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; }
+.rank-card .label { color: var(--text-faint); font-size: 0.78rem; }
+.rank-card .value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin-top: 0.15rem; }
+.rank-card .value .of { color: var(--text-faint); font-size: 0.9rem; font-weight: 400; }
+
+/* ---------- reports ---------- */
+
+.report-history { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
+
+.report-item { border: 1px solid var(--line); border-radius: 8px; padding: 0.85rem 1rem; }
+.report-item summary { cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--text-dim); }
+.report-item summary .trigger-tag { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--panel-2); color: var(--text-faint); }
+.report-item[open] summary { margin-bottom: 0.6rem; }
+
+/* The HTML hidden attribute must win over component display rules.
+   Without this, .modal { display: flex } can show an empty modal even
+   when JavaScript has marked it hidden. */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- game modal ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 22, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.modal-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+}
+.modal-close:hover { color: var(--text); }
+
+.game-stage { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.game-stage h3 { margin: 0; }
+.game-stage .instructions { color: var(--text-dim); font-size: 0.9rem; max-width: 32ch; }
+
+.reaction-box {
+  width: 100%;
+  height: 180px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  background: var(--panel-2);
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  user-select: none;
+}
+.reaction-box.wait { background: var(--coral); color: #2a0e0d; }
+.reaction-box.go { background: var(--teal); color: #06251f; }
+
+.big-count { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.timer-readout { font-family: var(--font-mono); color: var(--text-faint); }
+
+.click-target {
+  width: 100%;
+  padding: 2rem 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #06251f;
+  border: none;
+}
+.click-target:active { filter: brightness(0.94); }
+
+.math-question { font-family: var(--font-display); font-size: 2rem; font-weight: 600; }
+.math-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: 100%; }
+.math-answers button { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem; font-size: 1.1rem; font-family: var(--font-mono); }
+.math-answers button:hover { border-color: var(--teal); }
+
+.result-block { display: flex; flex-direction: column; gap: 0.4rem; align-items: center; }
+.result-block .headline { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+.result-block .best-badge { color: var(--teal); font-size: 0.85rem; }
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.7rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  z-index: 60;
+}
+.toast-success { border-color: var(--teal); }
+.toast-error { border-color: var(--coral); }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 560px) {
+  main { padding: 1.25rem 1rem 3rem; }
+  .panel-head { flex-direction: column; align-items: flex-start; }
+  .ledger-row { grid-template-columns: 2rem 1fr auto; padding: 0.55rem 0.75rem; }
+}
